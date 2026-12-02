@@ -1,4 +1,10 @@
 version: 2
+# Dependency bumps use the `build(deps)` prefix. release-please hides the
+# `build` type (`hidden: true` in release-please-config.json) and does not
+# count it as a releasable unit, so Dependabot merges no longer appear as
+# "Bug Fixes" or cut a patch release on their own. They ship with the next
+# feat/fix release. `build` is an allowed type in lint-pr.yml, lint-branch.yml
+# and commitlint (config-conventional).
 updates:
   # GitHub Actions
   - package-ecosystem: github-actions
@@ -9,8 +15,8 @@ updates:
     assignees:
       - vinayakkulkarni
     commit-message:
-      prefix: fix
-      prefix-development: chore
+      prefix: build
+      prefix-development: build
       include: scope
 
   # npm ecosystem covers the pnpm workspace (packages/* via pnpm-workspace.yaml).
@@ -25,6 +31,6 @@ updates:
     assignees:
       - vinayakkulkarni
     commit-message:
-      prefix: fix
-      prefix-development: chore
+      prefix: build
+      prefix-development: build
       include: scope
