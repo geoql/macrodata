@@ -45,7 +45,7 @@
     "prepare": "is-ci || husky"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.3",
     "@vitest/coverage-v8": "^4.1.11",
     "husky": "^9.1.7",
