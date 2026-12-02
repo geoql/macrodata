@@ -102,6 +102,22 @@ jobs:
               echo "Skipping $name@$version on JSR (already published)"
               continue
             fi
+            # JSR reads the raw package.json and cannot parse pnpm `catalog:`
+            # specs ("Invalid version requirement" — the dependency is then
+            # silently dropped). Publish with the manifest `pnpm pack` resolved,
+            # the same one npm received. The checkout is ephemeral.
+            tgz=".release/$(echo "${name#@}" | tr '/' '-')-$version.tgz"
+            if [[ ! -f "$tgz" ]]; then
+              echo "::error::no packed tarball $tgz for $name@$version"
+              failed="$failed $name@$version"
+              continue
+            fi
+            tar -xzOf "$tgz" package/package.json > "$dir/package.json"
+            if grep -q '"catalog:' "$dir/package.json"; then
+              echo "::error::$dir/package.json still has catalog: specs"
+              failed="$failed $name@$version"
+              continue
+            fi
             if ! (cd "$dir" && pnpm dlx jsr publish --allow-dirty --allow-slow-types); then
               echo "::error::jsr publish failed for $name@$version"
               failed="$failed $name@$version"

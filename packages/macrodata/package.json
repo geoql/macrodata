@@ -58,25 +58,25 @@
     "format:check": "vp fmt --check"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.2",
-    "@modelcontextprotocol/sdk": "^1.32.2",
-    "@opencode-ai/plugin": "^1.19.6",
-    "@opencode-ai/sdk": "^1.19.6",
-    "@opencode/plugin": "2.4.3",
-    "chokidar": "^6.0.0",
-    "croner": "^11.0.1",
-    "vectra": "^0.15.0",
-    "zod": "^4.6.7"
+    "@huggingface/transformers": "catalog:package:macrodata",
+    "@modelcontextprotocol/sdk": "catalog:package:macrodata",
+    "@opencode-ai/plugin": "catalog:package:macrodata",
+    "@opencode-ai/sdk": "catalog:package:macrodata",
+    "@opencode/plugin": "catalog:package:macrodata",
+    "chokidar": "catalog:package:macrodata",
+    "croner": "catalog:package:macrodata",
+    "vectra": "catalog:package:macrodata",
+    "zod": "catalog:package:macrodata"
   },
   "devDependencies": {
     "@types/node": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
-    "oxlint-tsgolint": "latest",
+    "oxlint-tsgolint": "catalog:",
     "vite-plus": "catalog:"
   },
   "engines": {
-    "node": ">=24.11.0"
+    "node": ">=26.14.0"
   },
   "opencode": {
     "type": "plugin",

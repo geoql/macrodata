@@ -34,3 +34,11 @@ updates:
       prefix: build
       prefix-development: build
       include: scope
+    ignore:
+      # vite-plus pins vitest exactly (vite-plus 1.8.0 → vitest 5.1.1), and
+      # @vitest/coverage-v8 must equal the vitest it runs under. The root pins
+      # both to vite-plus's version so the workspace carries a single vitest
+      # copy; a lone bump would install a second one. Bump them together with
+      # vite-plus instead.
+      - dependency-name: vitest
+      - dependency-name: '@vitest/*'
