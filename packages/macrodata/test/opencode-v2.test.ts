@@ -38,6 +38,13 @@ type ToolInfo = {
   execute: (input: unknown, context: unknown) => Promise<{ content: string }>;
 };
 type SkillInfo = { id: string; name: string; description?: string; path: string; content: string };
+type SyntheticInput = {
+  sessionID: string;
+  text: string;
+  description?: string;
+  delivery?: 'steer' | 'queue';
+  resume?: boolean;
+};
 
 function makeV2Ctx(overrides: { models?: unknown[] } = {}) {
   const hooks = new Map<string, Hook>();
@@ -54,6 +61,7 @@ function makeV2Ctx(overrides: { models?: unknown[] } = {}) {
         hooks.set(name, cb);
         return registration;
       }),
+      synthetic: vi.fn(async (_input: SyntheticInput) => ({})),
     },
     tool: {
       transform: vi.fn(async (cb: (editor: { add: (t: ToolInfo) => void }) => void) => {
@@ -221,7 +229,9 @@ describe('context hook', () => {
 });
 
 describe('prompt hook', () => {
-  test('appends pending daemon context to the prompt text as a system reminder', async () => {
+  // #178: updates must never be written into the user's own prompt text —
+  // the TUI renders prompt.text as what the user typed.
+  test('delivers pending daemon context as a synthetic message, leaving the prompt untouched', async () => {
     writeFileSync(join(stateRoot, '.pending-context'), 'pending line');
     const { ctx, hooks } = makeV2Ctx();
     await plugin.setup(ctx as never);
@@ -229,13 +239,18 @@ describe('prompt hook', () => {
 
     await hooks.get('prompt')!(event as never);
 
-    expect(event.prompt.text.startsWith('hi')).toBe(true);
-    expect(event.prompt.text).toContain('<system-reminder>');
-    expect(event.prompt.text).toContain('pending line');
+    expect(event.prompt.text).toBe('hi');
+    expect(ctx.session.synthetic).toHaveBeenCalledTimes(1);
+    const input = ctx.session.synthetic.mock.calls[0][0];
+    expect(input.sessionID).toBe('ses_1');
+    expect(input.text).toBe('<system-reminder>\npending line\n</system-reminder>');
+    expect(input.description).toBe('Memory context updated');
+    expect(input.delivery).toBe('steer');
+    expect(input.resume).toBe(false);
     expect(existsSync(join(stateRoot, '.pending-context'))).toBe(false);
   });
 
-  test('appends changed context sections after the session snapshot froze', async () => {
+  test('delivers changed context sections as a synthetic message after the snapshot froze', async () => {
     seedIdentity();
     writeFileSync(join(stateRoot, 'state', 'today.md'), 'first');
     const { ctx, hooks } = makeV2Ctx();
@@ -246,11 +261,15 @@ describe('prompt hook', () => {
 
     await hooks.get('prompt')!(event as never);
 
-    expect(event.prompt.text).toContain('<macrodata-update>');
-    expect(event.prompt.text).toContain('second');
+    expect(event.prompt.text).toBe('next');
+    expect(ctx.session.synthetic).toHaveBeenCalledTimes(1);
+    const { text } = ctx.session.synthetic.mock.calls[0][0];
+    expect(text).toContain('<macrodata-update>');
+    expect(text).toContain('second');
+    expect(text.startsWith('<system-reminder>')).toBe(true);
   });
 
-  test('leaves the prompt untouched when nothing is pending and nothing changed', async () => {
+  test('sends nothing when nothing is pending and nothing changed', async () => {
     const { ctx, hooks } = makeV2Ctx();
     await plugin.setup(ctx as never);
     const event = { sessionID: 'ses_none', messageID: 'msg_3', prompt: { text: 'plain' } };
@@ -258,25 +277,18 @@ describe('prompt hook', () => {
     await hooks.get('prompt')!(event as never);
 
     expect(event.prompt.text).toBe('plain');
+    expect(ctx.session.synthetic).not.toHaveBeenCalled();
   });
 
-  test('swallows errors', async () => {
+  test('swallows synthetic delivery errors and never touches the prompt', async () => {
     writeFileSync(join(stateRoot, '.pending-context'), 'pending line');
     const { ctx, hooks } = makeV2Ctx();
+    ctx.session.synthetic.mockRejectedValueOnce(new Error('inbox conflict'));
     await plugin.setup(ctx as never);
-    const event = {
-      sessionID: 'ses_bad',
-      messageID: 'msg_4',
-      prompt: {
-        get text() {
-          return 'x';
-        },
-        set text(_value: string) {
-          throw new Error('readonly');
-        },
-      },
-    };
+    const event = { sessionID: 'ses_bad', messageID: 'msg_4', prompt: { text: 'x' } };
+
     await expect(hooks.get('prompt')!(event as never)).resolves.toBeUndefined();
+    expect(event.prompt.text).toBe('x');
   });
 });
 
