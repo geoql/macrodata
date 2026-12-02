@@ -44,7 +44,7 @@
     "oxlint": "catalog:",
     "shadcn-nuxt": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:",
+    "typescript": "catalog:app:marketing",
     "vue-tsc": "catalog:",
     "wrangler": "catalog:"
   },

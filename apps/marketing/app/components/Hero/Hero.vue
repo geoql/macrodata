@@ -68,9 +68,9 @@
           class="text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-ink-muted max-w-[58ch] mt-0 mb-8"
         >
           {{ lede }}
-          <strong class="text-ink font-medium">{{ ledeStrong }}</strong
-          >. Plain markdown and JSON on disk — nothing phones home, the whole
-          system runs inside your existing agent permissions.
+          <strong class="text-ink font-medium">{{ ledeStrong }}</strong>. Plain
+          markdown and JSON on disk — nothing phones home, the whole system runs
+          inside your existing agent permissions.
         </p>
 
         <div
