@@ -299,9 +299,13 @@ async function setup(ctx: Context): Promise<() => void> {
     }
   });
 
-  // Deliver daemon deltas and state changes with the incoming prompt. The
-  // prompt hook runs once per submission, before durable admission, so the
-  // reminder lands in the transcript tail and the cached prefix is untouched.
+  // Deliver daemon deltas and state changes with the incoming prompt, as a
+  // synthetic session message — never by editing `event.prompt`, which is the
+  // user's own input and renders as what they typed (#178). The prompt hook
+  // runs before durable admission, so the synthetic is admitted just ahead of
+  // the user's message; `resume: false` lets that prompt start the execution
+  // instead of waking the session a second time. Either way the reminder sits
+  // in the transcript tail and the cached prefix is untouched.
   await ctx.session.hook('prompt', async (event) => {
     try {
       const updates: string[] = [];
@@ -317,7 +321,13 @@ async function setup(ctx: Context): Promise<() => void> {
       }
 
       if (updates.length > 0) {
-        event.prompt.text = `${event.prompt.text}\n\n<system-reminder>\n${updates.join('\n\n')}\n</system-reminder>`;
+        await ctx.session.synthetic({
+          sessionID: event.sessionID,
+          text: `<system-reminder>\n${updates.join('\n\n')}\n</system-reminder>`,
+          description: 'Memory context updated',
+          delivery: 'steer',
+          resume: false,
+        });
       }
     } catch (err) {
       logger.error(`Context update injection error: ${String(err)}`);
