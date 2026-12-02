@@ -58,20 +58,20 @@
     "format:check": "vp fmt --check"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.0",
-    "@modelcontextprotocol/sdk": "^1.30.0",
-    "@opencode-ai/plugin": "^1.18.31",
-    "@opencode-ai/sdk": "^1.18.32",
-    "@opencode/plugin": "2.0.15",
-    "chokidar": "^5.0.0",
-    "croner": "^10.0.1",
+    "@huggingface/transformers": "^4.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@opencode-ai/plugin": "^1.19.6",
+    "@opencode-ai/sdk": "^1.19.6",
+    "@opencode/plugin": "2.4.3",
+    "chokidar": "^6.0.0",
+    "croner": "^11.0.1",
     "vectra": "^0.15.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.2",
+    "@types/node": "catalog:",
     "oxfmt": "catalog:",
-    "oxlint": "^1.85.0",
+    "oxlint": "catalog:",
     "oxlint-tsgolint": "latest",
     "vite-plus": "catalog:"
   },

@@ -1,3 +1,5 @@
+import { defineEventHandler } from 'nuxt/server';
+
 const SITE_URL = 'https://mdr.geoql.in';
 
 export default defineEventHandler(() => {
