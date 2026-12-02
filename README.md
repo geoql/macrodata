@@ -30,7 +30,7 @@ The **data directory (`~/.config/macrodata/`), the MCP server id (`macrodata`), 
 ## Requirements
 
 - macOS or Linux (WSL on Windows is untested).
-- [Node.js](https://nodejs.org/) `>=24.11.0`.
+- [Node.js](https://nodejs.org/) `>=26.14.0`.
 
 ## Installation
 
@@ -143,7 +143,7 @@ pnpm run build       # vite-plus (vp pack)
 pnpm run coverage    # vitest run --coverage (100% gate)
 ```
 
-Requires Node `>=24.11.0` and pnpm `11.9.0`.
+Requires Node `>=26.14.0` and pnpm `12.25.1`.
 
 ## Inspiration
 

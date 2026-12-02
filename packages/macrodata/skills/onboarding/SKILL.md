@@ -27,9 +27,9 @@ Check that Node.js (version 24 or newer) is installed (required for the MCP serv
 command -v node && node --version
 ```
 
-If not found or older than 24, ask the user to install Node 24+.
+If not found or older than 26, ask the user to install Node 26+.
 
-**Ask:** "Macrodata needs Node.js 24 or newer to run. Please install it (for example via nvm, fnm, or nodejs.org) and let me know when it's ready."
+**Ask:** "Macrodata needs Node.js 26 or newer to run. Please install it (for example via nvm, fnm, or nodejs.org) and let me know when it's ready."
 
 Once available, verify it worked:
 
@@ -37,7 +37,7 @@ Once available, verify it worked:
 command -v node && node --version
 ```
 
-If Node is unavailable, explain that macrodata won't work without Node 24+ and ask if they'd like to install it later.
+If Node is unavailable, explain that macrodata won't work without Node 26+ and ask if they'd like to install it later.
 
 ### Phase 1: User Info
 

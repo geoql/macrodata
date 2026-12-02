@@ -80,7 +80,7 @@ This fork retains the data directory, the macrodata MCP server id, the macrodata
 ## Requirements
 
 - macOS or Linux.
-- Node.js >= 24.11.0.
+- Node.js >= 26.14.0.
 
 ## License
 

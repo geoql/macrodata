@@ -49,6 +49,6 @@
     "wrangler": "catalog:"
   },
   "engines": {
-    "node": ">=24.11.0"
+    "node": ">=26.14.0"
   }
 }
