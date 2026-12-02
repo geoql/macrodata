@@ -58,6 +58,13 @@ Forked from upstream at commit
 
 <!-- fork marker — everything below is the upstream ascorbic/macrodata changelog -->
 
+## [1.1.2](https://github.com/geoql/mdr/compare/v1.1.1...v1.1.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **opencode:** deliver V2 memory updates as a synthetic message ([#179](https://github.com/geoql/mdr/issues/179)) ([4db99cc](https://github.com/geoql/mdr/commit/4db99cc07496d40735cc47d5d141116236b3cf3d)), closes [#178](https://github.com/geoql/mdr/issues/178)
+
 ## [1.1.1](https://github.com/geoql/mdr/compare/v1.1.0...v1.1.1) (2026-10-28)
 
 
